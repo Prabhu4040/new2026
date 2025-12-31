@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+<title>New Year ✨</title>
+
+<style>
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height:100vh;
+  background:linear-gradient(135deg,#fbc2eb,#a6c1ee);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* CARD PAGES */
+.card{
+  background:#ffffffee;
+  padding:26px 22px;
+  width:92%;
+  max-width:380px;
+  border-radius:20px;
+  text-align:center;
+  animation:fade 0.6s ease;
+}
+
+.hidden{ display:none; }
+
+p{
+  opacity:0.85;
+  line-height:1.6;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin-top:14px;
+  border-radius:12px;
+  border:1px solid #ccc;
+  font-size:15px;
+}
+
+button{
+  width:100%;
+  padding:13px;
+  margin-top:20px;
+  border:none;
+  border-radius:14px;
+  background:#6a5cff;
+  color:white;
+  font-size:16px;
+}
+
+/* ---------- FINAL PAGE ---------- */
+#page4{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#fbc2eb,#a6c1ee);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+}
+
+/* IMAGE AREA (HALF PAGE) */
+.imageBox{
+  height:50vh;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* IMAGE ITSELF — NATURAL SIZE */
+#finalImage{
+  max-width:90%;
+  max-height:90%;
+  object-fit:contain; /* 👈 NO STRETCH */
+}
+
+/* TEXT AREA */
+.finalText{
+  height:50vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  text-align:center;
+  color:#333;
+}
+
+/* ANIMATION */
+@keyframes fade{
+  from{opacity:0; transform:translateY(12px);}
+  to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="card" id="page1">
+  <h2>Hello 🙂</h2>
+  <p>Just two small details</p>
+  <input id="name" placeholder="Your name">
+  <input id="dob" type="date">
+  <button onclick="goMessage()">Continue ✨</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card hidden" id="page2">
+  <h2 id="title"></h2>
+  <p id="message"></p>
+  <button onclick="goReflection()">Continue 🌱</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="card hidden" id="page3">
+  <h2>One small thought 🌙</h2>
+  <p id="reflection"></p>
+  <button onclick="goFinal()">Continue ✨</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="hidden" id="page4">
+  <div class="imageBox">
+    <img id="finalImage" src="" alt="New Year">
+  </div>
+
+  <div class="finalText">
+    <h2>Happy New Year 2026 ✨</h2>
+    <p>Wishing you calm days and gentle moments ahead.</p>
+  </div>
+</div>
+
+<script>
+let userName="", userDob="";
+
+function normalizeName(name){
+  return name.toLowerCase().replace(/[^a-z]/g,"");
+}
+
+function isNanditha(name){
+  return normalizeName(name).startsWith("nanditha");
+}
+
+function goMessage(){
+  userName = name.value.trim();
+  userDob = dob.value;
+
+  if(!userName || !userDob){
+    alert("Please fill both 🙂");
+    return;
+  }
+
+  const [y,m,d] = userDob.split("-");
+  const seed = (userName.length*3 + +d + +m + +y.slice(-2)) % 18;
+
+  const messages = [
+    "This year invites a calmer pace and clearer moments.",
+    "Small changes may quietly bring confidence.",
+    "A steady rhythm will suit you well.",
+    "This year feels less rushed and more meaningful.",
+    "Comfort may come from simple progress.",
+    "Balance will matter more than pressure.",
+    "Clarity may arrive when least expected.",
+    "Patience will quietly reward you.",
+    "Things may settle naturally in time.",
+    "Growth doesn’t always make noise.",
+    "Consistency will bring quiet strength.",
+    "Trust small beginnings.",
+    "Calm effort will go far.",
+    "Let simplicity guide you.",
+    "Focus will feel easier this year.",
+    "Gentle confidence will build.",
+    "Progress may feel natural.",
+    "Stability brings peace."
+  ];
+
+  title.innerText = "Happy New Year, " + userName + " ✨";
+  message.innerText = messages[seed];
+
+  page1.classList.add("hidden");
+  page2.classList.remove("hidden");
+}
+
+function goReflection(){
+  const day = +userDob.split("-")[2];
+  const seed = (userName.length*2 + day) % 14;
+
+  const reflections = [
+    "Quiet effort will matter most.",
+    "You don’t need to rush.",
+    "Observation can be a strength.",
+    "Being steady is enough.",
+    "Small choices shape outcomes.",
+    "Calm focus brings clarity.",
+    "Trust your pace.",
+    "Patience sharpens understanding.",
+    "Growth can be subtle.",
+    "Let things unfold naturally.",
+    "Consistency builds confidence.",
+    "Silence can be powerful.",
+    "Peace comes from balance.",
+    "Clarity follows patience."
+  ];
+
+  reflection.innerText = reflections[seed];
+
+  page2.classList.add("hidden");
+  page3.classList.remove("hidden");
+}
+
+function goFinal(){
+  finalImage.src = isNanditha(userName) ? "beach.png" : "sky.png";
+  page3.classList.add("hidden");
+  page4.classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
